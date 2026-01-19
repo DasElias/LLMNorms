@@ -1,0 +1,122 @@
+<Paragraphs>
+  <Paragraph paragraphLabel="8.2.1.a.i">
+    <Rules>
+      <Rule ruleLabel="tcpc.8.2.1.a.i.1">complaint(X), madeInPersonOrLiveTelephone(X) =&gt; [O] acknowledgeImmediately(X)</Rule>
+      <Rule ruleLabel="tcpc.8.2.1.a.i.2">complaint(X), madeByWrittenOrRecordedMeans(X) =&gt; [O] acknowledgeWithin2WorkingDays(X)</Rule>
+    </Rules>
+  </Paragraph>
+  <Paragraph paragraphLabel="8.2.1.a.ii">
+    <Rules>
+      <Rule ruleLabel="tcpc.8.2.1.a.ii">complaint(X), possibleToResolveFirstContact(X) =&gt; [O] seekResolutionOnFirstContact(X)</Rule>
+    </Rules>
+  </Paragraph>
+  <Paragraph paragraphLabel="8.2.1.a.iii">
+    <Rules>
+      <Rule ruleLabel="tcpc.8.2.1.a.iii">urgentComplaint(X) =&gt; [O] implementIdentificationAndManagementProcess(X)</Rule>
+    </Rules>
+  </Paragraph>
+  <Paragraph paragraphLabel="8.2.1.a.iv.A">
+    <Rules>
+      <Rule ruleLabel="tcpc.8.2.1.a.iv.A">complaint(X) =&gt; [O] ensureRelevantStaffAwareOfRemedies(X)</Rule>
+    </Rules>
+  </Paragraph>
+  <Paragraph paragraphLabel="8.2.1.a.iv.B">
+    <Rules>
+      <Rule ruleLabel="tcpc.8.2.1.a.iv.B">complaint(X), remedy(X), individualCircumstancesAdvised(X) =&gt; [O] tailorRemedyToRootCauseAndCircumstances(X)</Rule>
+    </Rules>
+  </Paragraph>
+  <Paragraph paragraphLabel="8.2.1.a.iv.C">
+    <Rules>
+      <Rule ruleLabel="tcpc.8.2.1.a.iv.C">complaint(X), indicativeOfWiderProblem(X) =&gt; [O] addressRootCauseOfWiderProblem(X)</Rule>
+    </Rules>
+  </Paragraph>
+  <Paragraph paragraphLabel="8.2.1.a.iv.D">
+    <Rules>
+      <Rule ruleLabel="tcpc.8.2.1.a.iv.D">complaint(X), billingErrorInCurrentBill(X) =&gt; [O] resolveBillingError(X)</Rule>
+    </Rules>
+  </Paragraph>
+  <Paragraph paragraphLabel="8.2.1.a.v">
+    <Rules>
+      <Rule ruleLabel="tcpc.8.2.1.a.v">disputedAmount(X), unresolvedComplaint(X), underInvestigation(X) =&gt; [O] -takeCreditManagementAction(X)</Rule>
+    </Rules>
+  </Paragraph>
+  <Paragraph paragraphLabel="8.2.1.a.vi">
+    <Rules>
+      <Rule ruleLabel="tcpc.8.2.1.a.vi.1">complaint(X), complaintHandledInternally(X) =&gt; [O] delayLegalProceedings(X)</Rule>
+      <Rule ruleLabel="tcpc.8.2.1.a.vi.2">complaint(X), within7WorkingDaysOfOutcome(X) =&gt; [O] delayLegalProceedings(X)</Rule>
+    </Rules>
+  </Paragraph>
+  <Paragraph paragraphLabel="8.2.1.a.vii">
+    <Rules>
+      <Rule ruleLabel="tcpc.8.2.1.a.vii">complaint(X), proposedResolution(X) =&gt; [O] adviseResolutionWithin15WorkingDays(X)</Rule>
+    </Rules>
+  </Paragraph>
+  <Paragraph paragraphLabel="8.2.1.a.viii">
+    <Rules>
+      <Rule ruleLabel="tcpc.8.2.1.a.viii.1">urgentComplaint(X), proposedResolution(X) =&gt; [O] confirmResolutionWithin2WorkingDays(X)</Rule>
+      <Rule ruleLabel="tcpc.8.2.1.a.viii.2">urgentComplaint(X), proposedResolution(X), consumerAccepted(X) =&gt; [O] implementResolutionWithin2WorkingDays(X)</Rule>
+    </Rules>
+  </Paragraph>
+  <Paragraph paragraphLabel="8.2.1.a.ix.A">
+    <Rules>
+      <Rule ruleLabel="tcpc.8.2.1.a.ix.A">complaint(X), resolutionUnlikelyWithinTimeframe(X) =&gt; [O] adviseDelayReasons(X)</Rule>
+    </Rules>
+  </Paragraph>
+  <Paragraph paragraphLabel="8.2.1.a.ix.B">
+    <Rules>
+      <Rule ruleLabel="tcpc.8.2.1.a.ix.B">complaint(X), resolutionUnlikelyWithinTimeframe(X) =&gt; [O] adviseCompletionTimeframe(X)</Rule>
+    </Rules>
+  </Paragraph>
+  <Paragraph paragraphLabel="8.2.1.a.ix.C">
+    <Rules>
+      <Rule ruleLabel="tcpc.8.2.1.a.ix.C">complaint(X), resolutionUnlikelyWithinTimeframe(X), delayMoreThan10Days(X), -massServiceDisruption(X) =&gt; [O] adviseExternalDisputeResolutionOptions(X)</Rule>
+    </Rules>
+  </Paragraph>
+  <Paragraph paragraphLabel="8.2.1.a.x">
+    <Rules>
+      <Rule ruleLabel="tcpc.8.2.1.a.x">complaint(X), delayToPromisedTimeframe(X) =&gt; [O] adviseConsumerOfDelay(X)</Rule>
+    </Rules>
+  </Paragraph>
+  <Paragraph paragraphLabel="8.2.1.a.xi">
+    <Rules>
+      <Rule ruleLabel="tcpc.8.2.1.a.xi">complaint(X) =&gt; [O] provideMeansToMonitorProgress(X)</Rule>
+    </Rules>
+  </Paragraph>
+  <Paragraph paragraphLabel="8.2.1.a.xii">
+    <Rules>
+      <Rule ruleLabel="tcpc.8.2.1.a.xii">complaint(X), investigationCompleted(X) =&gt; [O] adviseResolutionEverydayLanguageSoonAsPracticable(X)</Rule>
+    </Rules>
+  </Paragraph>
+  <Paragraph paragraphLabel="8.2.1.a.xiii">
+    <Rules>
+      <Rule ruleLabel="tcpc.8.2.1.a.xiii">resolutionAccepted(X), -alternativeAgreement(X), -contingentOnConsumerAction(X) =&gt; [O] completeResolutionActionsWithin10WorkingDays(X)</Rule>
+    </Rules>
+  </Paragraph>
+  <Paragraph paragraphLabel="8.2.1.a.xiv">
+    <Rules>
+      <Rule ruleLabel="tcpc.8.2.1.a.xiv.1">complaint(X), -consumerConsent(X), -compliedWithSpecificClauses(X) =&gt; [O] -closeComplaint(X)</Rule>
+      <Rule ruleLabel="tcpc.8.2.1.a.xiv.2">complaint(X), consumerConsent(X) =&gt; [P] closeComplaint(X)</Rule>
+      <Rule ruleLabel="tcpc.8.2.1.a.xiv.3">complaint(X), compliedWithSpecificClauses(X) =&gt; [P] closeComplaint(X)</Rule>
+    </Rules>
+  </Paragraph>
+  <Paragraph paragraphLabel="8.2.1.a.xv">
+    <Rules>
+      <Rule ruleLabel="tcpc.8.2.1.a.xv">complaintClosedWithConsent(X), consumerRequestedConfirmation(X) =&gt; [O] provideWrittenConfirmationWithin5WorkingDays(X)</Rule>
+    </Rules>
+  </Paragraph>
+  <Paragraph paragraphLabel="8.2.1.b">
+    <Rules>
+      <Rule ruleLabel="tcpc.8.2.1.b.1">dissatisfiedWithTimeframes(X) =&gt; [O] informPrioritisationAndEscalation(X)</Rule>
+      <Rule ruleLabel="tcpc.8.2.1.b.2">seekUrgentTreatment(X) =&gt; [O] informPrioritisationAndEscalation(X)</Rule>
+      <Rule ruleLabel="tcpc.8.2.1.b.3">dissatisfiedAfterEscalation(X) =&gt; [O] informExternalDisputeResolution(X)</Rule>
+    </Rules>
+  </Paragraph>
+  <Paragraph paragraphLabel="8.2.1.c">
+    <Rules>
+      <Rule ruleLabel="tcpc.8.2.1.c.1">dissatisfiedWithProgressOrResolution(X) =&gt; [O] informInternalEscalation(X)</Rule>
+      <Rule ruleLabel="tcpc.8.2.1.c.2">dissatisfiedWithProgressOrResolution(X) =&gt; [O] informExternalDisputeResolution(X)</Rule>
+      <Rule ruleLabel="tcpc.8.2.1.c.3">asksAboutOptions(X) =&gt; [O] informInternalEscalation(X)</Rule>
+      <Rule ruleLabel="tcpc.8.2.1.c.4">asksAboutOptions(X) =&gt; [O] informExternalDisputeResolution(X)</Rule>
+    </Rules>
+  </Paragraph>
+</Paragraphs>

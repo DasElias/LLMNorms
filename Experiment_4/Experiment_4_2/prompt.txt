@@ -1,0 +1,58 @@
+You will receive an **XML document** consisting of multiple paragraphs. Each paragraph may contain multiple `<Rule>` elements inside a `<Generated>` element. Your task is to **revise only the `<Generated>` element and its children**. **Do not modify anything else in the XML**, including `<RelevantText>` or structural elements outside `<Generated>`.
+
+---
+
+## Background
+The rules inside `<Generated>` are written in Defeasible Deontic Logic (DDL) and are intended to formalize the legal provisions found in the corresponding `<RelevantText>` element.
+
+---
+
+## Rule Syntax
+- Each `<Rule>` represents exactly one rule.
+- A rule consists of:
+  - One or more precondition atoms, separated by commas.
+  - Exactly one conclusion atom, separated from the preconditions by `=>` (or `=&gt;`).
+- Each atom:
+  - Must end with `(X)`
+  - May be negated **only** by placing a minus sign (`-`) directly in front of the atom name.
+  - Must **not** contain negation words (e.g., `not`, `cannot`, `non`, `unresolved`) anywhere in the atom name.
+
+---
+
+## Your Tasks
+
+### 1. Unify Equivalent Atoms Across the Entire Document
+- Identify atoms (across **all paragraphs and rules**) that refer to the **same underlying concept**, even if named differently.
+  - Example: `canResolveIn15Days(X)` and `resolvedIn15Days(X)` should be unified.
+- Prefer **fewer total atom names** overall. Reuse atoms wherever possible.
+
+
+---
+
+### 2. Handle Negation Correctly
+- Atom names must **never include negation words** such as:
+  - `not`, `cannot`, `non`, `unresolved`, or similar (even in the middle of the name).
+- If an atom name contains such a word:
+  - Remove the negation word from the name
+  - Apply negation using a leading minus sign instead.
+- **Examples:**
+  - `notUrgent(X)` -> `-urgent(X)`
+  - `unresolved(X)` -> `-resolved(X)`
+- This rule applies to both existing atoms and any new atoms you introduce.
+
+---
+
+### 3. Rule Integrity Constraints
+- Every `<Rule>` must:
+  - Contain **exactly one conclusion atom**
+- You may:
+  - Modify existing rules
+  - Delete existing rules
+  - Add or remove atoms within a rule
+
+---
+
+## Output Requirements
+- Output the **entire XML document** you were given with the modifications you made.
+- Only the `<Generated>` elements and their contents may differ from the input.
+- Do **not** include explanations, comments, or any additional text-**only the modified XML**.
