@@ -1,6 +1,6 @@
 # Toward Robust Legal Text Formalization into Defeasible Deontic Logic using LLMs
 
-This repository contains the code, prompts, results and evaluation scripts for the experiment conducted in the paper "Toward Robust Legal Text Formalization into Defeasible Deontic Logic using LLMs".
+This repository contains the code, prompts, results and evaluation scripts for the experiments conducted in the paper "Toward Robust Legal Text Formalization into Defeasible Deontic Logic using LLMs".
 
 ## Content of this Repository
 
@@ -14,6 +14,11 @@ This repository contains the code, prompts, results and evaluation scripts for t
 - `perform_evaluation.ps1`: PowerShell script to extract `areas.json` from `evaluation.xlsx` and generate the figures for the paper.
 - `requirements.txt`: Required Python packages.
 - `rule_analysis.xlsx`: Comparison with Dragoni et al. (Precision/Recall/F1 for counterpart/full correspondence identification)
+- `TCP-C628_2012_May2012-Corrected-July12.pdf`: The legal document on which the experiments are based. Source: [gointernet.net.au](https://www.gointernet.net.au/documents/TCP-C628_2012_May2012-Corrected-July12.pdf)
+
+### Analysis
+
+In this folder, there are the figures and tables in the paper (`output_general`) and scripts to generate them (`implementation`).
 
 ### Experiment_1/Experiment_1_3
 
@@ -38,6 +43,10 @@ Regarding the name of the files: The first part before the hyphen indicates the 
 ### Experiment_5/Experiment_5_1
 
 This time, the formalization happened in "a single chat", meaning that the law snippets were again formalized one after another, but with access to the previous formalizations in the same chat. The prompt can be found in `prompt.txt`.
+
+### utils
+
+This folder contained the actual implementation of the experiments.
 
 ## Setup for Experiments and Evaluation
 
