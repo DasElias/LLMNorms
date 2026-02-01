@@ -1,0 +1,32 @@
+\begin{table}[H]
+\centering
+\caption{Per-snippet effect of refinement. Counts are computed over all law snippets in the evaluation set.}
+\label{tab:refinement-per-snippet}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrr}
+\toprule
+\makecell[c]{Initial \\ Model} & Refined Model & Improved & Unchanged & Worse & {Mean $\Delta S(l)$} \\
+\midrule
+\multirow{4}{*}{\makecell[c]{Kimi-K2\\Thinking}}  & Cl. Sonnet 4.5 & 2 & 19 & 1 & 0.009 \\
+ & DeepSeek-V3.2 & 2 & 19 & 1 & 0.009 \\
+ & Gemini Pro 3 Prv. & 2 & 19 & 1 & 0.009 \\
+ & Kimi-K2 Thk. & 2 & 19 & 1 & 0.005 \\
+\midrule
+\multirow{4}{*}{\makecell[c]{Gemini\\Pro 3\\Preview}}  & Cl. Sonnet 4.5 & 2 & 20 & 0 & 0.033 \\
+ & DeepSeek-V3.2 & 1 & 21 & 0 & 0.009 \\
+ & Gemini Pro 3 Prv. & 1 & 21 & 0 & 0.009 \\
+ & Kimi-K2 Thk. & 1 & 21 & 0 & 0.009 \\
+\midrule
+\multirow{4}{*}{\makecell[c]{DeepSeek\\V3.2}}  & Cl. Sonnet 4.5 & 2 & 20 & 0 & 0.018 \\
+ & DeepSeek-V3.2 & 3 & 19 & 0 & 0.045 \\
+ & Gemini Pro 3 Prv. & 2 & 18 & 2 & 0.009 \\
+ & Kimi-K2 Thk. & 2 & 19 & 1 & 0.018 \\
+\midrule
+\multirow{4}{*}{\makecell[c]{GPT-5.2}}  & Cl. Sonnet 4.5 & 3 & 17 & 2 & 0.006 \\
+ & DeepSeek-V3.2 & 3 & 18 & 1 & 0.018 \\
+ & Gemini Pro 3 Prv. & 6 & 16 & 0 & 0.057 \\
+ & Kimi-K2 Thk. & 3 & 19 & 0 & 0.027 \\
+\bottomrule
+\end{tabular}
+\end{table}
