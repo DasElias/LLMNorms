@@ -81,15 +81,15 @@ def process_paragraph(language_model: StatelessLanguageModel, system_prompt: str
     return gen_error_paragraph(paragraph_label, user_prompt)
   
 
-def process_file(language_model: LanguageModel, major_experiment: str, minor_experiment: str, identification: str, workers: int) -> None:
+def process_file(language_model: LanguageModel, experiment_number: str, experiment_name: str, identification: str, workers: int) -> None:
   parser = argparse.ArgumentParser(description="Evaluate LLMs on the gold standard dataset.")
   parser.add_argument("--fix", action="store_true", help="Reprocess only failed paragraphs in the output file.")
   parser.add_argument("--verbose", action="store_true", help="Enable verbose output.")
   args = parser.parse_args()
   
-  output_file = get_experiment_path(major_experiment, minor_experiment) / f"evaluation_{identification}.xml"
+  output_file = get_experiment_path(experiment_number, experiment_name) / f"evaluation_{identification}.xml"
   input_path = get_goldstandard_path() if not args.fix else output_file
-  prompt_content = read_prompt(major_experiment, minor_experiment)
+  prompt_content = read_prompt(experiment_number, experiment_name)
 
   tree = ET.parse(input_path)
   root = tree.getroot()

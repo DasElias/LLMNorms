@@ -20,13 +20,13 @@ This repository contains the code, prompts, results and evaluation scripts for t
 
 In this folder, there are the figures and tables in the paper (`output_general`) and scripts to generate them (`implementation`).
 
-### Experiment_1/Experiment_1_3
+### Experiment_1_Baseline
 
 This folder contains the material for the baseline experiment in the paper. In this experiment, the models were prompted to formalize individual law snippets with only the prompt and the law snippet as input. 
 
-The prompt can be found under `prompt.txt` in the corresponding folder. For each evaluated LLM, there is a seperate script to run the evaluation, e.g. `evaluate_deepseek_v32.py` for DeepSeek-V3.2. In the XML files, the outputs of the models are stored, while the raw returned string is contained inside the `<Generated>` elements.
+The prompt can be found under `prompt.txt`. For each evaluated LLM, there is a seperate script to run the evaluation, e.g. `evaluate_deepseek_v32.py` for DeepSeek-V3.2. In the XML files, the outputs of the models are stored, while the raw returned string is contained inside the `<Generated>` elements.
 
-### Experiment_2/Experiment_2_1
+### Experiment_2_ExpA
 
 Here, the models formalized all law snippets in one single interaction. This means that the `user` message contained all the law snippets at once. 
 
@@ -34,15 +34,15 @@ For this experiment, there are no evaluation scripts -- because it was just a si
 
 Subsequently, the `transform.py` script was used to convert the raw outputs into evaluatable XML files in the same format as in the first experiment.
 
-### Experiment_4/Experiment 4_2
+### Experiment_3_ExpB
+
+This time, the formalization happened in "a single chat", meaning that the law snippets were again formalized one after another, but with access to the previous formalizations in the same chat. The prompt can be found in `prompt.txt`.
+
+### Experiment_4_Refinement
 
 Again, no evaluation scripts are provided as the models were interacted with via the OpenRouter web interface. To reproduce the process, take from the `Experiment_1/Experiment_1_3` folder some evaluation file, say `evaluation_deepseek_v32.xml`, and use it as input to the model along with the prompt in `prompt.txt`. The models were instructed to directly output the refined XML in the format necessary for evaluation, which is stored in the corresponding `*.xml` files in the folder.
 
 Regarding the name of the files: The first part before the hyphen indicates the model used for the initial formalization, while the second part indicates the refinement model.
-
-### Experiment_5/Experiment_5_1
-
-This time, the formalization happened in "a single chat", meaning that the law snippets were again formalized one after another, but with access to the previous formalizations in the same chat. The prompt can be found in `prompt.txt`.
 
 ### utils
 

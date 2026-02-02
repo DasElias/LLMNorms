@@ -1,4 +1,4 @@
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Per-snippet effect of refinement. Counts are computed over all law snippets in the evaluation set.}
 \label{tab:refinement-per-snippet}
@@ -8,25 +8,47 @@
 \toprule
 \makecell[c]{Initial \\ Model} & Refined Model & Improved & Unchanged & Worse & {Mean $\Delta S(l)$} \\
 \midrule
-\multirow{4}{*}{\makecell[c]{Kimi-K2\\Thinking}}  & Cl. Sonnet 4.5 & 2 & 19 & 1 & 0.009 \\
- & DeepSeek-V3.2 & 2 & 19 & 1 & 0.009 \\
+\multirow{6}{*}{\makecell[c]{Kimi-K2\\Thinking}}  & Kimi-K2 Thk. & 2 & 19 & 1 & 0.005 \\
  & Gemini Pro 3 Prv. & 2 & 19 & 1 & 0.009 \\
- & Kimi-K2 Thk. & 2 & 19 & 1 & 0.005 \\
+ & DeepSeek-V3.2 & 2 & 19 & 1 & 0.009 \\
+ & GPT-5.2 & 4 & 18 & 0 & 0.028 \\
+ & GPT-OSS 120B & 2 & 19 & 1 & 0.009 \\
+ & Cl. Sonnet 4.5 & 2 & 19 & 1 & 0.009 \\
 \midrule
-\multirow{4}{*}{\makecell[c]{Gemini\\Pro 3\\Preview}}  & Cl. Sonnet 4.5 & 2 & 20 & 0 & 0.033 \\
- & DeepSeek-V3.2 & 1 & 21 & 0 & 0.009 \\
+\multirow{6}{*}{\makecell[c]{Gemini\\Pro 3\\Preview}}  & Kimi-K2 Thk. & 1 & 21 & 0 & 0.009 \\
  & Gemini Pro 3 Prv. & 1 & 21 & 0 & 0.009 \\
- & Kimi-K2 Thk. & 1 & 21 & 0 & 0.009 \\
+ & DeepSeek-V3.2 & 1 & 21 & 0 & 0.009 \\
+ & GPT-5.2 & 2 & 19 & 1 & 0.012 \\
+ & GPT-OSS 120B & 1 & 21 & 0 & 0.009 \\
+ & Cl. Sonnet 4.5 & 2 & 20 & 0 & 0.033 \\
 \midrule
-\multirow{4}{*}{\makecell[c]{DeepSeek\\V3.2}}  & Cl. Sonnet 4.5 & 2 & 20 & 0 & 0.018 \\
- & DeepSeek-V3.2 & 3 & 19 & 0 & 0.045 \\
+\multirow{6}{*}{\makecell[c]{DeepSeek\\V3.2}}  & Kimi-K2 Thk. & 2 & 19 & 1 & 0.018 \\
  & Gemini Pro 3 Prv. & 2 & 18 & 2 & 0.009 \\
- & Kimi-K2 Thk. & 2 & 19 & 1 & 0.018 \\
+ & DeepSeek-V3.2 & 3 & 19 & 0 & 0.045 \\
+ & GPT-5.2 & 4 & 18 & 0 & 0.050 \\
+ & GPT-OSS 120B & 3 & 18 & 1 & 0.014 \\
+ & Cl. Sonnet 4.5 & 2 & 20 & 0 & 0.018 \\
 \midrule
-\multirow{4}{*}{\makecell[c]{GPT-5.2}}  & Cl. Sonnet 4.5 & 3 & 17 & 2 & 0.006 \\
- & DeepSeek-V3.2 & 3 & 18 & 1 & 0.018 \\
+\multirow{6}{*}{\makecell[c]{GPT-5.2}}  & Kimi-K2 Thk. & 3 & 19 & 0 & 0.027 \\
  & Gemini Pro 3 Prv. & 6 & 16 & 0 & 0.057 \\
- & Kimi-K2 Thk. & 3 & 19 & 0 & 0.027 \\
+ & DeepSeek-V3.2 & 3 & 18 & 1 & 0.018 \\
+ & GPT-5.2 & 0 & 18 & 4 & -0.036 \\
+ & GPT-OSS 120B & 3 & 19 & 0 & 0.027 \\
+ & Cl. Sonnet 4.5 & 3 & 17 & 2 & 0.006 \\
+\midrule
+\multirow{6}{*}{\makecell[c]{GPT-OSS\\120B}}  & Kimi-K2 Thk. & 4 & 18 & 0 & 0.045 \\
+ & Gemini Pro 3 Prv. & 4 & 17 & 1 & 0.037 \\
+ & DeepSeek-V3.2 & 4 & 18 & 0 & 0.036 \\
+ & GPT-5.2 & 5 & 17 & 0 & 0.071 \\
+ & GPT-OSS 120B & 4 & 18 & 0 & 0.045 \\
+ & Cl. Sonnet 4.5 & 5 & 17 & 0 & 0.042 \\
+\midrule
+\multirow{6}{*}{\makecell[c]{Claude\\Sonnet 4.5}}  & Kimi-K2 Thk. & 0 & 22 & 0 & 0.000 \\
+ & Gemini Pro 3 Prv. & 0 & 22 & 0 & 0.000 \\
+ & DeepSeek-V3.2 & 0 & 22 & 0 & 0.000 \\
+ & GPT-5.2 & 3 & 17 & 2 & 0.006 \\
+ & GPT-OSS 120B & 0 & 21 & 1 & -0.009 \\
+ & Cl. Sonnet 4.5 & 1 & 20 & 1 & -0.009 \\
 \bottomrule
 \end{tabular}
 \end{table}

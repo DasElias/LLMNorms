@@ -6,5 +6,8 @@ def get_root_path() -> Path:
 def get_goldstandard_path() -> Path:
   return get_root_path() / "goldstandard.xml"
 
-def get_experiment_path(major_experiment: str, minor_experiment: str) -> Path:
-  return get_root_path() / f"Experiment_{major_experiment}" / f"Experiment_{major_experiment}_{minor_experiment}"
+def get_experiment_path(experiment_number: str, experiment_name: str) -> Path:
+  return get_root_path() / f"Experiment_{experiment_number}_{experiment_name}"
+
+def truncate_experiment_name(experiment_name: str) -> str:
+  return experiment_name[:4]

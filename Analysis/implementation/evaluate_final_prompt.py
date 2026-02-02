@@ -12,14 +12,13 @@ def show_diagram(file, perfect_formalizations):
   df = truncate_long_output_suffixes(df)
 
   # Filter for the desired major_experiment
-  df = df[df["major_experiment"] == "1"]
-  df = df[df["minor_experiment"].isin(["3"])]
+  df = df[df["experiment_number"] == "1"]
 
   df = rename_output_suffixes(df)
 
   # Group by both output_suffix and minor_experiment and compute the mean success_score_1
   y = "success_score_1" if not perfect_formalizations else "success_score_3"
-  agg_scores = df.groupby(["output_suffix", "minor_experiment"])[y].mean().reset_index()
+  agg_scores = df.groupby(["output_suffix"])[y].mean().reset_index()
   ordering = df.groupby("output_suffix")["success_score_1"].mean().sort_values(ascending=False).index
 
   # Plot the results with different bars for each minor_experiment
@@ -27,7 +26,6 @@ def show_diagram(file, perfect_formalizations):
   ax = sns.barplot(data=agg_scores,
                   x="output_suffix",
                   y=y,
-                  hue="minor_experiment",
                   order=ordering)
 
   layout_axis(ax, perfect_formalization=perfect_formalizations, rotation=True)

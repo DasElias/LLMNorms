@@ -13,8 +13,8 @@ def gen_error_paragraph(paragraph_label: str, relevant_text: str) -> ET.Element:
   paragraph_elem.set("processingError", "true")
   return paragraph_elem
 
-def read_prompt(major_experiment: str, minor_experiment: str) -> str:
-  prompt_path = get_experiment_path(major_experiment, minor_experiment) / "prompt.txt"
+def read_prompt(experiment_number: str, experiment_name: str) -> str:
+  prompt_path = get_experiment_path(experiment_number, experiment_name) / "prompt.txt"
   with open(prompt_path, 'r', encoding='utf-8') as file:
     return file.read()
   

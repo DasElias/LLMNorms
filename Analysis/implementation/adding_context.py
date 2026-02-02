@@ -12,24 +12,24 @@ def show_diagram(file, perfect_formalizations):
   df = truncate_long_output_suffixes(df)
 
   # Filter for the desired major_experiment
-  df = df[df["experiment"].isin(["1.3", "2.1","5.1"])]
+  df = df[df["experiment_number"].isin(["1", "2", "3"])]
   df = df[df["output_suffix"].isin(["gemini_pro_3_preview", "deepseek_v32", "kimi_k2_thinking", "gpt52", "claude_sonnet_45", "gpt_oss_120b"])]
 
   # rename minor_experiment for better readability
-  df["experiment"] = df["experiment"].replace({
-    "1.3": "baseline experiment",
-    "2.1": "whole law text sent to the model (Experiment A)",
-    "5.1": "formalization in a single chat (Experiment B)"
+  df["experiment_number"] = df["experiment_number"].replace({
+    "1": "baseline experiment",
+    "2": "whole law text sent to the model (Experiment A)",
+    "3": "formalization in a single chat (Experiment B)"
   })
 
   df = rename_output_suffixes(df)
 
   # Group by both output_suffix and minor_experiment and compute the mean success_score_1
   y = "success_score_3" if perfect_formalizations else "success_score_1"
-  agg_scores = df.groupby(["output_suffix", "experiment"])[y].mean().reset_index()
+  agg_scores = df.groupby(["output_suffix", "experiment_number"])[y].mean().reset_index()
 
   # Determine the ordering of output_suffix based on overall mean success score across minor_experiments
-  ordering_by_score1_prompt4 = df[df["experiment"] == "baseline experiment"] \
+  ordering_by_score1_prompt4 = df[df["experiment_number"] == "baseline experiment"] \
     .groupby("output_suffix")["success_score_1"] \
     .mean() \
     .sort_values(ascending=False) \
@@ -40,7 +40,7 @@ def show_diagram(file, perfect_formalizations):
   ax = sns.barplot(data=agg_scores,
                   x="output_suffix",
                   y=y,
-                  hue="experiment",
+                  hue="experiment_number",
                   order=ordering_by_score1_prompt4,
                   hue_order=[
                     "baseline experiment",

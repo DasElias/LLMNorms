@@ -11,8 +11,6 @@ input_file = get_root_path() / "evaluation.xlsx"
 output_file = get_root_path() / "areas.json"
 
 
-
-
 def print_warning(message):
   console.print(message, style="yellow")
 
@@ -43,17 +41,17 @@ def prepare_data_for_analysis(input_file, output_file):
           if experiment_data["rules"] == []:
             print_warning(f"Rule {experiment_data["rule_name"]}, Experiment String {experiment_data["experiment_string"]}: No rules found")
 
-        pattern = r"Experiment (\d+)\.(\d+):\s*(\S+)"
+        pattern = r"Experiment (\d+) \(([^)]+)\):\s*(\S+)"
         match = re.match(pattern, rule)
         if match:
-          major_experiment = match.group(1)
-          minor_experiment = match.group(2)
+          experiment_number = match.group(1)
+          experiment_name = match.group(2)
 
           experiment_data = {
             "rule_name": rule_name,
-            "experiment": f"{major_experiment}.{minor_experiment}",
-            "major_experiment": major_experiment,
-            "minor_experiment": minor_experiment,
+            "experiment": f"{experiment_number} ({experiment_name})",
+            "experiment_number": experiment_number,
+            "experiment_name": experiment_name,
             "output_suffix": match.group(3),
             "experiment_string": rule,
             "rules": []

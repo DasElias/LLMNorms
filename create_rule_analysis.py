@@ -13,11 +13,16 @@ from xml.etree import ElementTree as ET
 
 console = Console(highlight=False)
 
-major_experiment = "5"
-minor_experiment = "1"
-folder_path = get_experiment_path(major_experiment, minor_experiment)
+experiment_number = "4"
+experiment_name = "Refinement"
+folder_path = get_experiment_path(experiment_number, experiment_name)
 models_considered = [
-  'kimi_k2_thinking',
+  'kimi_k2_thinking-gpt52',
+  'gemini_pro_3_preview-gpt52',
+  'deepseek_v32-gpt52',
+  'gpt52-gpt52',
+  'gpt_oss_120b-gpt52',
+  'claude_sonnet_45-gpt52'
 ]
 
 def extract_rule_elements(generated_element):
@@ -46,7 +51,7 @@ def process_folder(folder_path):
         console.print(f"Skipping {file}...", style="blue")
 
   # if the file already exists, safety check
-  output_path = os.path.join(folder_path, f'conclusion_analysis_{major_experiment}_{minor_experiment}.xlsx')
+  output_path = os.path.join(folder_path, f'conclusion_analysis_{experiment_number}_{experiment_name}.xlsx')
   if os.path.exists(output_path):
     console.print(f"File {output_path} already exists. Overwrite? (y/n)", style="red")
     answer = input()
@@ -68,7 +73,7 @@ def escape_rule_text(rule):
 def process_file(file_path, wb, model, gs_root):
   tree = ET.parse(file_path)
   root = tree.getroot()  
-  ws = wb.create_sheet(title=f"{major_experiment}.{minor_experiment} - {model}"[:31])
+  ws = wb.create_sheet(title=f"E{experiment_number} - {model}"[:31])
   
   # write header data to worksheet
   ws.append(["Dataset Rules", "Conclusion?", "Full?", "Generated Rules"])

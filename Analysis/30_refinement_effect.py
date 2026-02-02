@@ -7,10 +7,10 @@ from implementation.plot_utils import *
 def generate_latex():
     data = read_file_aggregate() 
     df = pd.DataFrame(data)
-    df_filtered = df[df['experiment'].isin(['1.3', '4.2'])].copy()
+    df_filtered = df[df['experiment_number'].isin(['1', '4'])].copy()
 
     def parse_models(row):
-        if row['experiment'] == '1.3':
+        if row['experiment_number'] == '1':
             return row['output_suffix'], None
         else:
             parts = row['output_suffix'].split('-')
@@ -20,10 +20,10 @@ def generate_latex():
         lambda x: pd.Series(parse_models(x)), axis=1
     )
 
-    initial_scores = df_filtered[df_filtered['experiment'] == '1.3'][['rule_name', 'init_m_key', 'success_score_1']]
+    initial_scores = df_filtered[df_filtered['experiment_number'] == '1'][['rule_name', 'init_m_key', 'success_score_1']]
     initial_scores = initial_scores.rename(columns={'success_score_1': 'initial_score'})
 
-    refined_scores = df_filtered[df_filtered['experiment'] == '4.2'][['rule_name', 'init_m_key', 'ref_m_key', 'success_score_1']]
+    refined_scores = df_filtered[df_filtered['experiment_number'] == '4'][['rule_name', 'init_m_key', 'ref_m_key', 'success_score_1']]
     refined_scores = refined_scores.rename(columns={'success_score_1': 'refined_score'})
 
     comparison_df = pd.merge(refined_scores, initial_scores, on=['rule_name', 'init_m_key'])
@@ -45,25 +45,40 @@ def generate_latex():
 
     ref_map = {
         "kimi_k2_thinking": "Kimi-K2 Thk.",
-        "claude_sonnet_45": "Cl. Sonnet 4.5",
-        "deepseek_v32": "DeepSeek-V3.2",
         "gemini_pro_3_preview": "Gemini Pro 3 Prv.",
-        "gpt52": "GPT-5.2"
+        "deepseek_v32": "DeepSeek-V3.2",
+        "gpt52": "GPT-5.2",
+        "gpt_oss_120b": "GPT-OSS 120B",
+        "claude_sonnet_45": "Cl. Sonnet 4.5",
     }
 
     init_map = {
         "kimi_k2_thinking": "Kimi-K2\\\\Thinking",
-        "claude_sonnet_45": "Claude Sonnet\\\\4.5",
-        "deepseek_v32": "DeepSeek\\\\V3.2",
         "gemini_pro_3_preview": "Gemini\\\\Pro 3\\\\Preview",
-        "gpt52": "GPT-5.2"
+        "deepseek_v32": "DeepSeek\\\\V3.2",
+        "gpt52": "GPT-5.2",
+        "gpt_oss_120b": "GPT-OSS\\\\120B",
+        "claude_sonnet_45": "Claude\\\\Sonnet 4.5",
     }
 
-    initial_order = ["kimi_k2_thinking", "gemini_pro_3_preview", "deepseek_v32", "gpt52"]
-    refinement_order = ["claude_sonnet_45", "deepseek_v32", "gemini_pro_3_preview", "kimi_k2_thinking"]
+    initial_order = ["kimi_k2_thinking", "gemini_pro_3_preview", "deepseek_v32", "gpt52", "gpt_oss_120b", "claude_sonnet_45"]
+    refinement_order = ["kimi_k2_thinking", "gemini_pro_3_preview", "deepseek_v32", "gpt52", "gpt_oss_120b", "claude_sonnet_45"]
+
+    # we calculate the average delta for each refinement model across all initial models
+    refinement_performance = (
+        comparison_df.groupby('ref_m_key')['delta']
+        .agg(['mean', 'std'])
+        .reset_index()
+        .sort_values(by='mean', ascending=False)
+    )    
+    print("\n--- Average Delta Success Score per Refinement Model ---")
+    for _, row in refinement_performance.iterrows():
+        display_name = ref_map.get(row['ref_m_key'], row['ref_m_key'])
+        print(f"{display_name:<20}: {row['mean']:.4f} ± {row['std']:.4f}")
+    print("--------------------------------------------------------\n")
 
     latex_output = [
-        "\\begin{table}[H]",
+        "\\begin{table}[htbp]",
         "\\centering",
         "\\caption{Per-snippet effect of refinement. Counts are computed over all law snippets in the evaluation set.}",
         "\\label{tab:refinement-per-snippet}",
@@ -81,7 +96,7 @@ def generate_latex():
             
             if not row_data.empty:
                 s = row_data.iloc[0]
-                init_name = "\\multirow{4}{*}{\\makecell[c]{" + init_map.get(init, init) + "}} " if first_row else ""
+                init_name = "\\multirow{6}{*}{\\makecell[c]{" + init_map.get(init, init) + "}} " if first_row else ""
                 ref_name = ref_map.get(ref, ref)
                 
                 line = (f"{init_name} & {ref_name} & {int(s['improved'])} & "

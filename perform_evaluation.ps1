@@ -9,7 +9,9 @@ New-Item -ItemType Directory -Path "Analysis\output_general"
 $pythonScripts = @(
     "Analysis\01_evaluate_final_prompt.py",
     "Analysis\04_refinement_model.py",
-    "Analysis\10_adding_context.py"
+    "Analysis\10_adding_context.py",
+    "Analysis\20_failure_distribution.py",
+    "Analysis\30_refinement_effect.py"
 )
 
 # call all python scripts
