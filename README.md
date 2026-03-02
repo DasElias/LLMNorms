@@ -44,6 +44,10 @@ Again, no evaluation scripts are provided as the models were interacted with via
 
 Regarding the name of the files: The first part before the hyphen indicates the model used for the initial formalization, while the second part indicates the refinement model.
 
+### Segmentation
+
+This folder contains the prompt for automatically segmenting the law text (`lawtext.txt` in the root folder) into the snippets that were used as input for the formalization experiments. 
+
 ### utils
 
 This folder contained the actual implementation of the experiments.

@@ -1,0 +1,55 @@
+I have a piece of legal text. I want you to extract individual law snippets from it. Make sure not to paraphrase, summarize or modify the original law text in any way. Hence, be verbatim. Make sure that the resulting law snippets are as concise and short as possible. 
+
+If a parent enumeration item contains two or less DIRECT children, then please do not split on those children and keep the children together. Otherwise, split on them. Never split on bullet points like *.
+
+Note that the law text contains a preamble, which you should forget about - like in the example provided.
+
+I will give you an example:
+
+The original law text is:
+```text
+8.5 Lorem ipsum dolor sit amet
+ Stet clita kasd gubergren, no sea takimata sanctus est:
+  (a) At vero eos et accusam et justo duo dolores et ea rebum.
+  (b) no sea takimata sanctus est
+  8.5.1 Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat
+  (a) vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan:
+    (i) et iusto odio dignissim qui blandit
+    (ii) praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi
+  (b) consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna
+    A. Lorem ipsum dolor sit amet
+    B. consetetur sadipscing elitr
+    C. sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat
+  (c) At vero eos et accusam et justo duo dolores et ea rebum
+    A. Stet clita kasd gubergren
+    B. no sea takimata sanctus
+```
+
+The extracted law snippets are:
+```text
+8.5.1 Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat
+  (a) vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan:
+    (i) et iusto odio dignissim qui blandit 
+    (ii) praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi
+```	
+```text	
+8.5.1 Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat
+  (b) consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna
+    A. Lorem ipsum dolor sit amet
+```
+```text	
+8.5.1 Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat
+  (b) consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna
+    B. consetetur sadipscing elitr
+```
+```text	
+8.5.1 Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat
+  (b) consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna
+    C. sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat
+```
+```text	
+8.5.1 Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat
+  (c) At vero eos et accusam et justo duo dolores et ea rebum
+    A. Stet clita kasd gubergren
+    B. no sea takimata sanctus
+```
